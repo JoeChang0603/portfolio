@@ -23,7 +23,7 @@ A production-grade scheduling platform built with APScheduler and FastAPI to orc
 - REST API for job inspection, triggering, pausing & reloading  
 - Discord alerting with throttling & dedup  
 - Motor-based MongoDB snapshot ingestion  
-- System metrics endpoint (CPU, memory, cgroup)  
+- System metrics endpoint (CPU, memory)  
 - Dockerized deployment with Postgres-backed job store
 
 **💬 GitHub Repo:**  
@@ -32,20 +32,22 @@ A production-grade scheduling platform built with APScheduler and FastAPI to orc
 ---
 
 ### 2. Kairos Apscheduler ETL System
-**📝 Description:**
-A production-grade asynchronous ETL system built with APScheduler, FastAPI, and MongoDB, designed to support real-time portfolio monitoring and quant data workflows. The platform orchestrates multiple ETL jobs (1-second to hourly intervals), exposes full scheduler telemetry via REST + WebSocket APIs, and integrates Discord webhooks for alerting, threshold detection, and system reliability monitoring. The system acts as a lightweight real-time Data Warehouse layer, ingesting exchange snapshots, transforming and aggregating time-series datasets, and exposing structured data to downstream analytics and monitoring services.
+📝 Description:  
+A production-grade asynchronous ETL system built with APScheduler, FastAPI, and MongoDB, designed to support real-time portfolio monitoring and quant data workflows.  
+The platform orchestrates multiple ETL jobs (1-second to hourly intervals), exposes full scheduler telemetry via REST + WebSocket APIs, and integrates Discord webhooks for alerting, threshold detection, and system reliability monitoring.  
+The system is deployed on AWS, running as a containerized service alongside PostgreSQL and MongoDB, and acts as a lightweight real-time Data Warehouse layer—ingesting exchange snapshots, transforming/aggregating time-series datasets, and exposing structured data to downstream analytics and monitoring services.
 
-**🛠 Tech stack:** 
-🔹 Python · FastAPI · APScheduler · MongoDB (Motor)
-🔹 Docker & Docker Compose · PostgreSQL (job store)
-🔹 WebSocket Streaming · Discord Alerting · Structured Logging
-🔹 Real-Time ETL · Quant Infra Utilities
+🛠 Tech stack:  
+🔹 Python · FastAPI · APScheduler · MongoDB (Motor)  
+🔹 Docker & Docker Compose · PostgreSQL (job store)  
+🔹 WebSocket Streaming · Discord Alerting · Structured Logging  
+🔹 AWS · Real-Time ETL · Quant Infra Utilities  
 
-**🚀 What it does:**
-- Runs asynchronous ETL workflows under APScheduler within a FastAPI application.
-- Exposes REST endpoints and WebSocket streams for health checks, scheduler/job control, and real-time scheduler events.
-- Processes portfolio data via MongoDB, performing read/write operations and computing performance and risk metrics.
-- Provides system-level observability through structured logging and system-metrics endpoints, enabling alerting and monitoring.
+🚀 What it does:  
+- Runs asynchronous ETL workflows under APScheduler within a FastAPI application hosted on AWS.  
+- Exposes REST endpoints and WebSocket streams for health checks, scheduler/job control, and real-time telemetry.  
+- Processes portfolio and exchange data via MongoDB, computing performance, PnL, and risk metrics.  
+- Provides observability through structured logging, Discord notifications, and system-metrics endpoints.
 
 **💬 GitHub Repo:**  
 👉 https://github.com/JoeChang0603/kairos-etl-apscheduler
@@ -61,7 +63,7 @@ A Kubernetes-ready crawler system built with Selenium, requests, and BeautifulSo
 🔹 Spark · Delta · Python · Databricks · SQL
 🔹 Web Crawler(BeautifulSoup) · Flask-RESTful API · Selenium + Xvfb
 🔹 MLOps · MLFlow · NLP(xlmroberta) · LLM(LLAMA3)
-🔹 Docker · AKS
+🔹 Azure · Docker · AKS
 
 **🚀 What it does:**
 - Large-scale Spark ETL for telecom browsing logs (100M+ / day)
